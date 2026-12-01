@@ -1,0 +1,15 @@
+# Blueprint de Render: despliega el Eureka Server con el Dockerfile.
+# Los valores con "sync: false" se capturan en el panel.
+services:
+  - type: web
+    name: eventoitch-eureka-server
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_USER
+        sync: false
+      - key: EUREKA_PASSWORD
+        sync: false
+      - key: EUREKA_SELF_PRESERVATION
+        value: "true"
